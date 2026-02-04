@@ -21,27 +21,35 @@ OUTPUT_DIR = "drafts_txt"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ───────────────── SIGNATURE ─────────────────
-HTML_SIGNATURE = """<table cellpadding="0" cellspacing="0" style="font-family: Arial, Helvetica, sans-serif; color:#1f2937; max-width:520px;">
+# Configurar con tus datos
+SENDER_NAME = "Your Name"
+SENDER_TITLE = "Your Title"
+SENDER_COMPANY = "Your Company"
+SENDER_WEBSITE = "https://yourwebsite.com"
+SENDER_EMAIL = "your.email@company.com"
+COMPANY_DESCRIPTION = "Your company description here."
+
+HTML_SIGNATURE = f"""<table cellpadding="0" cellspacing="0" style="font-family: Arial, Helvetica, sans-serif; color:#1f2937; max-width:520px;">
   <tr>
     <td style="padding-bottom:8px;">
       <strong style="font-size:15px; color:#111827;">
-        Héctor Daniel Ramírez Rodríguez
+        {SENDER_NAME}
       </strong><br>
       <span style="font-size:13px; color:#374151;">
-        Founder & Software Consultant
+        {SENDER_TITLE}
       </span><br>
       <span style="font-size:13px; color:#374151;">
-        Quasar Code
+        {SENDER_COMPANY}
       </span>
     </td>
   </tr>
   <tr>
     <td style="padding-bottom:10px; font-size:12px; color:#4b5563;">
-      🌐 <a href="https://quasarcode.com" style="color:#2563eb; text-decoration:none;">
-        quasarcode.com
+      🌐 <a href="{SENDER_WEBSITE}" style="color:#2563eb; text-decoration:none;">
+        {SENDER_WEBSITE.replace('https://', '')}
       </a><br>
-      ✉️ <a href="mailto:hector.ramirez@quasarcode.com" style="color:#2563eb; text-decoration:none;">
-        hector.ramirez@quasarcode.com
+      ✉️ <a href="mailto:{SENDER_EMAIL}" style="color:#2563eb; text-decoration:none;">
+        {SENDER_EMAIL}
       </a>
     </td>
   </tr>
@@ -50,30 +58,21 @@ HTML_SIGNATURE = """<table cellpadding="0" cellspacing="0" style="font-family: A
   </tr>
   <tr>
     <td style="font-size:12px; color:#6b7280; padding-bottom:10px;">
-      Software a la medida para sistemas empresariales y análisis de datos.
+      {COMPANY_DESCRIPTION}
     </td>
   </tr>
-<tr>
-  <td style="
-    height:22px;
-    background-image: url('https://quasarcode.com/images/TRAMA%20QUASAR%20CODE_fondo%20rojo%20logo%20blanco.png');
-    background-repeat: repeat;
-    background-size: 110px auto;
-    background-position: left top;
-  ">
-  </td>
-</tr>
 </table>"""
 
-TEXT_SIGNATURE = """
---
-Héctor Daniel Ramírez Rodríguez
-Founder & Software Consultant
-Quasar Code
-https://quasarcode.com
-hector.ramirez@quasarcode.com
 
-Software a la medida para sistemas empresariales y análisis de datos.
+TEXT_SIGNATURE = f"""
+--
+{SENDER_NAME}
+{SENDER_TITLE}
+{SENDER_COMPANY}
+{SENDER_WEBSITE}
+{SENDER_EMAIL}
+
+{COMPANY_DESCRIPTION}
 """.strip()
 
 # ───────────────── HELPERS ─────────────────
@@ -85,13 +84,12 @@ def mockEmailBody(email):
     return f"""
 Hola,
 
-Mi nombre es Héctor Daniel Ramírez Rodríguez y represento a Quasar Code.
+Mi nombre es {SENDER_NAME} y represento a {SENDER_COMPANY}.
 
 Estoy contactando a {company} con el objetivo de explorar posibles
-oportunidades de colaboración en desarrollo de software a la medida,
-automatización de procesos y análisis de datos.
+oportunidades de colaboración y valor mutuo.
 
-Quedo atento para coordinar una breve llamada sin costo y conocer
+Quedo atento para coordinar una breve conversación y conocer
 mejor sus necesidades actuales.
 
 Saludos cordiales,
@@ -110,13 +108,11 @@ def buildPrompt(email):
     company = domain.split(".")[0].capitalize()
 
     return f"""
-Mi nombre es Héctor Daniel Ramírez Rodríguez.
-Soy representante y fundador de la empresa Quasar Code.
+Mi nombre es {SENDER_NAME}.
+Soy representante de {SENDER_COMPANY}.
 
-Estoy contactando al negocio {company} ({domain})
-con el objetivo de explorar oportunidades de colaboración
-en desarrollo de software a la medida, automatización de procesos
-y análisis de datos orientado a optimización y predicción.
+Estoy contactando a {company} ({domain})
+con el objetivo de explorar posibles oportunidades de colaboración.
 
 Redacta un correo profesional de prospección B2B en español dirigido a {company}.
 
@@ -126,15 +122,14 @@ Contexto del correo:
 - Correo destino: {email}
 
 Objetivos del mensaje:
-- Presentar brevemente a Quasar Code
-- Explicar el valor que podemos aportar como consultoría tecnológica
-- Ofrecer un diagnóstico o conversación inicial sin costo
-- Enfatizar soluciones a la medida, no productos genéricos
+- Presentar brevemente a {SENDER_COMPANY}
+- Explicar el valor que podemos aportar
+- Ofrecer una conversación inicial sin compromiso
+- Sonar profesional y genuino
 
 Restricciones:
 - Tono profesional, claro y cercano
-- No mencionar inteligencia artificial ni modelos de lenguaje
-- No sonar genérico, agresivo ni comercial invasivo
+- No sonar genérico ni agresivo
 - No incluir asunto
 - No incluir firma
 """
